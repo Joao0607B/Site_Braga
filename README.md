@@ -11,7 +11,7 @@ script.js             renders cards, project pages, publications, lightbox
 favicon.svg           "JB" favicon
 data/projects.js      ← PROJECT DATA
 data/publications.js  ← PUBLICATION DATA
-assets/img/           web-optimized images (cover.gif = cover background)
+assets/img/           web-optimized images (cover-hawker.mp4 = cover background video)
 tools/add-image.sh    resize/compress a photo into assets/img/ (originals untouched)
 ```
 
@@ -37,7 +37,7 @@ tools/add-image.sh "FOTO_PROJETOS/Embraer/20250618_170159.jpg" profile 900
 
 ## Cover
 
-The cover background is `assets/img/cover.gif` (currently the orbit GIF). To change it, replace that file (smaller loads faster).
+The cover background is `assets/img/cover-hawker.mp4` (the drone painting the aircraft model, cut from `hawker_snake.mp4`), with `cover-hawker-poster.jpg` shown while it loads. To go back to the orbit GIF, swap the `<video class="cover-bg">` in index.html for `<img class="cover-bg" src="assets/img/cover.gif" alt="">`.
 
 Missing images never break the page: the profile shows the initials "JB", the cover falls back to
 the gradient, and projects show a "Photo coming soon" placeholder.
