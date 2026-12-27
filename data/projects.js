@@ -215,6 +215,30 @@ window.PROJECTS = [
     links: {},
   },
   {
+    id: "sma-electrical-projects",
+    section: "experience",
+    title: "SM&A · Electrical & Automation Projects",
+    short:
+      "Worked at SM&A, an electrical and automation engineering company, developing solutions for medium-voltage distribution networks and substation projects, mainly in mining.",
+    summary: [
+      "SM&A is an engineering company that designs electrical and automation projects for industry. I worked there developing solutions and projects for medium-voltage distribution networks and substations, mainly for mining sites.",
+      "The work covered the power side of a mine: the medium-voltage lines that run along the pit and feed equipment in the field, and the substations that supply the whole operation. Besides the design work, I visited the sites to inspect the equipment in the field, which gave me hands-on contact with real power systems.",
+      { images: [
+        { src: "assets/img/sma-distribution.jpg", alt: "Pole-mounted transformer and electrical panel inside a fenced area at a mining site", caption: "Medium-voltage distribution in the field", ratio: 1200 / 1600 },
+        { src: "assets/img/sma-substation.jpg", alt: "Substation structures and medium-voltage feeders", caption: "Substation project", ratio: 1201 / 1600 },
+      ] },
+    ],
+    cover: { src: "assets/img/sma-cover.jpg", alt: "Open-pit mine with power lines crossing above it" },
+    thumb: { src: "assets/img/sma-card.jpg", alt: "Open-pit mine with power lines crossing above it" },
+    gallery: [],
+    role: "Electrical projects", // TODO: confirm your job title
+    period: "", // TODO: add the dates, e.g. "2024"
+    results: [],
+    tags: ["Power Systems", "Substations", "Mining"],
+    skills: ["MV Distribution", "Substation Design", "Automation"], // TODO: confirm (e.g. AutoCAD, EPLAN...)
+    links: {},
+  },
+  {
     id: "embraer-visit",
     section: "experience",
     title: "Embraer · Technical Visit",
