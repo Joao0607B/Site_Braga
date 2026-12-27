@@ -58,6 +58,13 @@
     return ul;
   }
 
+  /* ---------------- cover video: respect "reduce motion" ---------------- */
+  const coverVideo = document.querySelector("video.cover-bg");
+  if (coverVideo && matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    coverVideo.removeAttribute("autoplay");
+    coverVideo.pause();
+  }
+
   /* ---------------- footer year ---------------- */
   document.querySelectorAll("[data-year]").forEach((n) => (n.textContent = new Date().getFullYear()));
 
@@ -137,9 +144,16 @@
   }
 
   /* ================= HOME PAGE ================= */
-  const grid = document.getElementById("project-grid");
-  if (grid) {
-    PROJECTS.forEach((p, i) => {
+  const grids = {
+    experience: document.getElementById("experience-grid"),
+    projects: document.getElementById("project-grid"),
+  };
+  if (grids.projects) {
+    const counts = { experience: 0, projects: 0 };
+    PROJECTS.forEach((p) => {
+      const key = p.section === "experience" && grids.experience ? "experience" : "projects";
+      const grid = grids[key];
+      const i = counts[key]++;
       const card = el("a", { class: "card", href: projectUrl(p) });
       const media = el("div", { class: "card-media" }, picture(p.thumb || p.cover));
       const head = el("div", { class: "card-head" }, el("h3", {}, p.title), p.period ? el("span", { class: "period" }, p.period) : null);
@@ -197,9 +211,33 @@
         meta.append(el("a", { class: "pub-link", href, target: "_blank", rel: "noopener" }, key.toLowerCase()))
       );
 
-      pubList.append(
-        el("li", { class: "pub reveal" }, thumb, el("div", { class: "pub-body" }, title, authors, venue, meta))
-      );
+      // [abstract] toggles the abstract; [cite] copies the BibTeX
+      let abstract = null;
+      if (pub.abstract) {
+        abstract = el("p", { class: "pub-abstract", hidden: "" }, pub.abstract);
+        const toggle = el("button", { type: "button", class: "pub-link", "aria-expanded": "false" }, "abstract");
+        toggle.addEventListener("click", () => {
+          abstract.hidden = !abstract.hidden;
+          toggle.setAttribute("aria-expanded", String(!abstract.hidden));
+        });
+        meta.append(toggle);
+      }
+      if (pub.bibtex && !pub.bibtex.includes("TODO")) {
+        const cite = el("button", { type: "button", class: "pub-link" }, "cite");
+        cite.addEventListener("click", async () => {
+          const ok = await copyText(pub.bibtex);
+          toast(ok ? "BibTeX copied" : "Could not copy BibTeX");
+        });
+        meta.append(cite);
+      }
+
+      const body = el("div", { class: "pub-body" }, title);
+      if (pub.authors && pub.authors.length) body.append(authors);
+      body.append(venue);
+      if (pub.note) body.append(el("p", { class: "pub-note" }, pub.note));
+      body.append(meta);
+      if (abstract) body.append(abstract);
+      pubList.append(el("li", { class: "pub reveal" }, thumb, body));
     });
   }
 
@@ -237,6 +275,10 @@
     }
 
     const p = PROJECTS[index];
+    if (p.section === "experience") {
+      backLink.href = "index.html#experience";
+      backLink.textContent = "← Back to experience";
+    }
     document.title = `${p.title} · Braga`;
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc && p.short) metaDesc.setAttribute("content", p.short);

@@ -18,6 +18,7 @@
  *  gallery  – optional list of { src, alt } shown at the bottom of the page (opens in a lightbox)
  *  role     – your role (not shown on the page for now)
  *  period   – e.g. "2024 – 2025" (shown on the card)
+ *  section  – "experience" puts the card under "Work experience"; omit it for "Selected projects"
  *  results  – optional list of short bullets, ideally with numbers ("1st place of 12 teams")
  *  tags     – short topic labels (green)
  *  skills   – optional tools / skills used, e.g. ["ROS 2", "Gazebo"] (outlined, after the tags)
@@ -186,29 +187,8 @@ window.PROJECTS = [
   },
 
   {
-    id: "embraer-visit",
-    title: "Embraer · Technical Visit",
-    short:
-      "Visit to Embraer in São José dos Campos with the Flight Simulation Lab at CTM-UFMG, where I helped present the lab's work.",
-    summary: [
-      { carousel: [
-        { src: "assets/img/embraer-2.jpg", alt: "Our group in front of the mural of Embraer's founder Ozires Silva and the Bandeirante aircraft" },
-      ] },
-      "Embraer is one of Brazil's greatest engineering success stories. Founded in 1969 in São José dos Campos (SP), it has grown into one of the world's largest manufacturers of commercial jets, and it also builds executive jets and defense aircraft such as the E-Jets, the Phenom and Praetor families and the KC-390 Millennium.",
-      "In June 2025 I visited Embraer together with the Flight Simulation Laboratory, located at CTM-UFMG. I went to help present the lab and its work, and the visit was a chance to see aircraft engineering and manufacturing up close and to talk with the people who make it happen.",
-    ],
-    cover: { src: "assets/img/embraer-cover.jpg", alt: "Embraer hangar in São José dos Campos" },
-    thumb: { src: "assets/img/embraer-card.jpg", alt: "Embraer hangar in São José dos Campos" },
-    gallery: [],
-    role: "Helped present the Flight Simulation Lab",
-    period: "2025",
-    results: [],
-    tags: ["Aerospace", "Industry", "Flight Simulation"],
-    links: {},
-  },
-
-  {
     id: "axia-summer-job",
+    section: "experience",
     title: "Summer Job · AXIA Energia",
     short:
       "Summer internship at AXIA Energia (formerly Eletrobras), awarded for AVANT's national title. I was technical lead of the transmission tower inspection challenge.",
@@ -234,4 +214,26 @@ window.PROJECTS = [
     skills: ["DJI Dock 3", "DJI Matrice 4T / 4E", "Route Planning", "Docker", "Technical Leadership"], // TODO: confirm
     links: {},
   },
+  {
+    id: "embraer-visit",
+    section: "experience",
+    title: "Embraer · Technical Visit",
+    short:
+      "Visit to Embraer in São José dos Campos with the Flight Simulation Lab at CTM-UFMG, where I helped present the lab's work.",
+    summary: [
+      { carousel: [
+        { src: "assets/img/embraer-2.jpg", alt: "Our group in front of the mural of Embraer's founder Ozires Silva and the Bandeirante aircraft" },
+      ] },
+      "Embraer is one of Brazil's greatest engineering success stories. Founded in 1969 in São José dos Campos (SP), it has grown into one of the world's largest manufacturers of commercial jets, and it also builds executive jets and defense aircraft such as the E-Jets, the Phenom and Praetor families and the KC-390 Millennium.",
+      "In June 2025 I visited Embraer together with the Flight Simulation Laboratory, located at CTM-UFMG. I went to help present the lab and its work, and the visit was a chance to see aircraft engineering and manufacturing up close and to talk with the people who make it happen.",
+    ],
+    cover: { src: "assets/img/embraer-cover.jpg", alt: "Embraer hangar in São José dos Campos" },
+    thumb: { src: "assets/img/embraer-card.jpg", alt: "Embraer hangar in São José dos Campos" },
+    gallery: [],
+    role: "Helped present the Flight Simulation Lab",
+    period: "2025",
+    results: [],
+    tags: ["Aerospace", "Industry", "Flight Simulation"],
+    links: {},
+  }
 ];
